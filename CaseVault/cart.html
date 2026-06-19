@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review the items in your CaseVault bag and check out.">
+  <title>Cart · CaseVault</title>
+  <link rel="icon" href="images/limited.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top cv-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand cv-brand" href="index.html">
+        <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button id="themeToggle" class="btn cv-icon-btn" type="button"
+                  aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="cart.html" class="btn cv-icon-btn position-relative" aria-label="View cart">
+            <i class="bi bi-bag"></i>
+            <span id="cartCount" class="badge rounded-pill cv-cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+  <section class="cv-page-head">
+    <div class="container">
+      <span class="cv-eyebrow">Checkout</span>
+      <h1 class="cv-section-title">Your bag</h1>
+    </div>
+  </section>
+  <section class="cv-section pt-0">
+    <div class="container">
+      <div class="row g-4" id="cartLayout">
+        <div class="col-lg-8">
+          <div id="cartItems"></div>
+          <div id="cartEmpty" class="cv-empty d-none">
+            <i class="bi bi-bag"></i>
+            <h3>Your bag is empty</h3>
+            <p class="cv-muted">Looks like you haven't added a case yet.</p>
+            <a href="products.html" class="btn cv-btn-primary">Start shopping</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <aside class="cv-summary glass" id="cartSummary">
+            <h2 class="h5 mb-3">Order summary</h2>
+            <div class="cv-summary-row"><span>Subtotal</span><span id="sumSubtotal">Rs 0</span></div>
+            <div class="cv-summary-row"><span>Shipping</span><span id="sumShipping">Free</span></div>
+            <div class="cv-summary-row"><span>VAT (13%)</span><span id="sumTax">Rs 0</span></div>
+            <hr>
+            <div class="cv-summary-row cv-summary-total"><span>Total</span><span id="sumTotal">Rs 0</span></div>
+            <button class="btn cv-btn-primary w-100 mt-3" type="button" onclick="CaseVault.checkout()">Proceed to checkout</button>
+            <button class="btn cv-btn-ghost w-100 mt-2" type="button" onclick="CaseVault.clearCart()">Clear bag</button>
+            <p class="cv-muted small mt-3 mb-0"><i class="bi bi-shield-lock"></i> Secure demo checkout — no real payment is taken.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== Checkout modal ===== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content cv-modal">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <span class="cv-eyebrow d-block mb-0">Secure checkout</span>
+            <h2 class="h4 mb-0">Complete your order</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- STEP 1: details form -->
+        <div class="modal-body" id="checkoutForm">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <h3 class="cv-co-head">Delivery details</h3>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="coName" class="form-label">Full name</label>
+                  <input type="text" class="form-control" id="coName" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="coPhone" class="form-label">Phone</label>
+                  <input type="tel" class="form-control" id="coPhone" placeholder="98XXXXXXXX" required>
+                  <div class="invalid-feedback">Enter a valid phone number.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="coEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="coEmail" required>
+                  <div class="invalid-feedback">Enter a valid email.</div>
+                </div>
+                <div class="col-12">
+                  <label for="coAddress" class="form-label">Delivery address</label>
+                  <input type="text" class="form-control" id="coAddress" placeholder="Tole / street, ward no." required>
+                  <div class="invalid-feedback">Please enter your address.</div>
+                </div>
+                <div class="col-md-7">
+                  <label for="coCity" class="form-label">City</label>
+                  <input type="text" class="form-control" id="coCity" placeholder="e.g. Butwal" required>
+                  <div class="invalid-feedback">Please enter your city.</div>
+                </div>
+                <div class="col-md-5">
+                  <label for="coZip" class="form-label">Postal code <small class="cv-muted">(optional)</small></label>
+                  <input type="text" class="form-control" id="coZip">
+                </div>
+              </div>
+
+              <h3 class="cv-co-head mt-4">Payment method</h3>
+              <div class="cv-pay-grid">
+                <label class="cv-pay-option">
+                  <input type="radio" name="payMethod" value="Cash on Delivery" checked>
+                  <span class="cv-pay-card"><i class="bi bi-cash-coin"></i> Cash on Delivery</span>
+                </label>
+                <label class="cv-pay-option">
+                  <input type="radio" name="payMethod" value="eSewa">
+                  <span class="cv-pay-card"><i class="bi bi-wallet2"></i> eSewa</span>
+                </label>
+                <label class="cv-pay-option">
+                  <input type="radio" name="payMethod" value="Khalti">
+                  <span class="cv-pay-card"><i class="bi bi-phone"></i> Khalti</span>
+                </label>
+                <label class="cv-pay-option">
+                  <input type="radio" name="payMethod" value="Card">
+                  <span class="cv-pay-card"><i class="bi bi-credit-card-2-front"></i> Card</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="cv-co-summary">
+                <h3 class="cv-co-head">Order summary</h3>
+                <div id="coItems" class="cv-co-items"></div>
+                <hr>
+                <div class="cv-co-line"><span class="cv-muted">Subtotal</span><span id="coSubtotal">Rs 0</span></div>
+                <div class="cv-co-line"><span class="cv-muted">Shipping</span><span>Free</span></div>
+                <div class="cv-co-line"><span class="cv-muted">VAT (13%)</span><span id="coVat">Rs 0</span></div>
+                <hr>
+                <div class="cv-co-line cv-co-total"><span>Total</span><span id="coTotal">Rs 0</span></div>
+                <button type="button" class="btn cv-btn-primary w-100 mt-3" onclick="CaseVault.placeOrder()">
+                  <i class="bi bi-bag-check"></i> Place order
+                </button>
+                <p class="cv-muted small mt-2 mb-0 text-center"><i class="bi bi-shield-lock"></i> Demo only — no real charge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: success -->
+        <div class="modal-body d-none text-center p-4" id="checkoutSuccess">
+          <div class="cv-modal-check"><i class="bi bi-check-lg"></i></div>
+          <h3 class="h4 mt-3 mb-1">Order confirmed!</h3>
+          <p class="cv-muted mb-3">Thanks for your order. A confirmation has been sent to your email.</p>
+          <div class="cv-receipt">
+            <div class="cv-co-line"><span class="cv-muted">Order ID</span><span id="coOrderId">CV-000000</span></div>
+            <div class="cv-co-items-confirm" id="coOrderItems"></div>
+            <hr class="my-1">
+            <div class="cv-co-line"><span class="cv-muted">Amount</span><span id="coPaidTotal">Rs 0</span></div>
+            <div class="cv-co-line"><span class="cv-muted">Payment</span><span id="coMethod">—</span></div>
+            <div class="cv-co-line cv-co-deliver"><span class="cv-muted">Deliver to</span><span id="coDeliverTo">—</span></div>
+            <div class="cv-co-line"><span class="cv-muted">Delivery</span><span>2–4 business days</span></div>
+          </div>
+          <div class="d-flex gap-2 justify-content-center mt-4">
+            <a href="products.html" class="btn cv-btn-primary">Continue shopping</a>
+            <button type="button" class="btn cv-btn-ghost" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Footer ===== -->
+  <footer class="cv-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand cv-brand d-inline-flex mb-2" href="index.html">
+            <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+          </a>
+          <p class="cv-muted mb-3">Premium iPhone cases engineered for protection and designed for delight.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="cv-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="cv-social" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="cv-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="cv-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Shop</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="products.html">All cases</a></li>
+            <li><a href="products.html">Best sellers</a></li>
+            <li><a href="products.html">New arrivals</a></li>
+            <li><a href="cart.html">Your bag</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Company</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="cv-foot-head">Stay in the loop</h6>
+          <p class="cv-muted mb-2">Drops, discounts and protection tips. No spam.</p>
+          <div class="cv-news-inline">
+            <input type="email" id="footerEmail" class="form-control" placeholder="you@email.com" aria-label="Email address">
+            <button class="btn cv-btn-primary" type="button" onclick="CaseVault.subscribe('footerEmail')">Join</button>
+          </div>
+          <small id="footerNewsMsg" class="cv-form-msg" role="status"></small>
+        </div>
+      </div>
+      <hr class="cv-foot-rule">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <small class="cv-muted">© 2026 CaseVault.</small>
+      </div>
+    </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastZone" style="z-index:1200"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  
+</body>
+</html>

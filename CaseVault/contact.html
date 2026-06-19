@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact CaseVault — JavaScript-validated form.">
+  <title>Contact · CaseVault</title>
+  <link rel="icon" href="images/limited.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top cv-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand cv-brand" href="index.html">
+        <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button id="themeToggle" class="btn cv-icon-btn" type="button"
+                  aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="cart.html" class="btn cv-icon-btn position-relative" aria-label="View cart">
+            <i class="bi bi-bag"></i>
+            <span id="cartCount" class="badge rounded-pill cv-cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+  <section class="cv-page-head">
+    <div class="container">
+      <span class="cv-eyebrow">Contact</span>
+      <h1 class="cv-section-title">Get in touch</h1>
+      <p class="cv-lead mb-0">Questions about a case or your order? Send a message — validation runs in the browser.</p>
+    </div>
+  </section>
+  <section class="cv-section pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="cv-form-card glass">
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="cfName" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="cfName" required minlength="2">
+                  <div class="invalid-feedback">Please enter your name (2+ characters).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="cfEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="cfEmail" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfSubject" class="form-label">Subject</label>
+                  <input type="text" class="form-control" id="cfSubject" required minlength="3">
+                  <div class="invalid-feedback">Please add a subject (3+ characters).</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfMessage" class="form-label">Message</label>
+                  <textarea class="form-control" id="cfMessage" rows="5" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Message must be at least 10 characters.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn cv-btn-primary btn-lg">Send message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cv-contact-info glass">
+            <h2 class="h5 mb-3">Other ways to reach us</h2>
+            <ul class="list-unstyled cv-contact-list">
+              <li><i class="bi bi-geo-alt"></i><div><strong>Studio</strong><span>Butwal, Lumbini, Nepal</span></div></li>
+              <li><i class="bi bi-envelope"></i><div><strong>Email</strong><span>hello@casevault.demo</span></div></li>
+              <li><i class="bi bi-clock"></i><div><strong>Hours</strong><span>Sun–Fri, 10am–6pm</span></div></li>
+            </ul>
+            <hr class="cv-foot-rule">
+            <p class="cv-muted small mb-0">This is a student project for CET138. The form validates input but does not send real email.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Modal: contact success -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content cv-modal">
+        <div class="modal-body text-center p-4">
+          <div class="cv-modal-check"><i class="bi bi-check-lg"></i></div>
+          <h3 class="h5 mt-3">Message sent!</h3>
+          <p class="cv-muted">Thanks for reaching out — we'll reply within one business day.</p>
+          <button type="button" class="btn cv-btn-primary" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Footer ===== -->
+  <footer class="cv-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand cv-brand d-inline-flex mb-2" href="index.html">
+            <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+          </a>
+          <p class="cv-muted mb-3">Premium iPhone cases engineered for protection and designed for delight.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="cv-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="cv-social" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="cv-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="cv-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Shop</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="products.html">All cases</a></li>
+            <li><a href="products.html">Best sellers</a></li>
+            <li><a href="products.html">New arrivals</a></li>
+            <li><a href="cart.html">Your bag</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Company</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="cv-foot-head">Stay in the loop</h6>
+          <p class="cv-muted mb-2">Drops, discounts and protection tips. No spam.</p>
+          <div class="cv-news-inline">
+            <input type="email" id="footerEmail" class="form-control" placeholder="you@email.com" aria-label="Email address">
+            <button class="btn cv-btn-primary" type="button" onclick="CaseVault.subscribe('footerEmail')">Join</button>
+          </div>
+          <small id="footerNewsMsg" class="cv-form-msg" role="status"></small>
+        </div>
+      </div>
+      <hr class="cv-foot-rule">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <small class="cv-muted">© 2026 CaseVault.</small>
+      </div>
+    </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastZone" style="z-index:1200"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  
+</body>
+</html>

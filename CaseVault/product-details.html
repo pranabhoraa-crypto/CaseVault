@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details — colour, size options and add to cart.">
+  <title>Product · CaseVault</title>
+  <link rel="icon" href="images/limited.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top cv-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand cv-brand" href="index.html">
+        <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html" aria-current="page">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button id="themeToggle" class="btn cv-icon-btn" type="button"
+                  aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="cart.html" class="btn cv-icon-btn position-relative" aria-label="View cart">
+            <i class="bi bi-bag"></i>
+            <span id="cartCount" class="badge rounded-pill cv-cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+  <section class="cv-section cv-details">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="cv-breadcrumb">
+        <a href="index.html">Home</a><i class="bi bi-chevron-right"></i>
+        <a href="products.html">Shop</a><i class="bi bi-chevron-right"></i>
+        <span id="crumbName">Product</span>
+      </nav>
+      <div class="row g-5 align-items-start" id="detailWrap">
+        <!-- populated by JS -->
+      </div>
+
+      <!-- Specs accordion -->
+      <div class="row mt-5">
+        <div class="col-lg-8">
+          <h2 class="cv-section-title h4 mb-3">Details &amp; specs</h2>
+          <div class="accordion cv-accordion" id="specAcc">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc1">
+                  Protection &amp; materials
+                </button>
+              </h3>
+              <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#specAcc">
+                <div class="accordion-body">Military-grade drop protection up to 3 metres, reinforced corners and a raised lip that shields the screen and camera. Made from recycled, skin-friendly materials.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2">
+                  Compatibility
+                </button>
+              </h3>
+              <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#specAcc">
+                <div class="accordion-body">Fits iPhone 14, 15 and 16 (Pro &amp; Pro Max). Full MagSafe magnet alignment for chargers, wallets and mounts.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc3">
+                  Shipping &amp; returns
+                </button>
+              </h3>
+              <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#specAcc">
+                <div class="accordion-body">Free 2-day shipping. 30-day no-questions returns and a 2-year warranty against manufacturing defects.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <!-- ===== Footer ===== -->
+  <footer class="cv-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand cv-brand d-inline-flex mb-2" href="index.html">
+            <span class="cv-logo-dot" aria-hidden="true"></span>CaseVault
+          </a>
+          <p class="cv-muted mb-3">Premium iPhone cases engineered for protection and designed for delight.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="cv-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="cv-social" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="cv-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="cv-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Shop</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="products.html">All cases</a></li>
+            <li><a href="products.html">Best sellers</a></li>
+            <li><a href="products.html">New arrivals</a></li>
+            <li><a href="cart.html">Your bag</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="cv-foot-head">Company</h6>
+          <ul class="list-unstyled cv-foot-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">Our story</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="cv-foot-head">Stay in the loop</h6>
+          <p class="cv-muted mb-2">Drops, discounts and protection tips. No spam.</p>
+          <div class="cv-news-inline">
+            <input type="email" id="footerEmail" class="form-control" placeholder="you@email.com" aria-label="Email address">
+            <button class="btn cv-btn-primary" type="button" onclick="CaseVault.subscribe('footerEmail')">Join</button>
+          </div>
+          <small id="footerNewsMsg" class="cv-form-msg" role="status"></small>
+        </div>
+      </div>
+      <hr class="cv-foot-rule">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <small class="cv-muted">© 2026 CaseVault.</small>
+      </div>
+    </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastZone" style="z-index:1200"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  
+</body>
+</html>
